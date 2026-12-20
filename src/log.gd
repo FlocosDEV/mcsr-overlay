@@ -46,11 +46,11 @@ func _process(_delta):
 			if line.is_empty():
 				continue
 			
-			var phrase = "has made the advancement"
+			var phrase = Global.language_text
 
 			if line.contains(phrase):
 				var words = line.split(" ")
-				var index = words.find("has")
+				var index = words.find(Global.language_text.split(" ")[0])
 
 				if index > 0:
 					var player_name = words[index - 1]

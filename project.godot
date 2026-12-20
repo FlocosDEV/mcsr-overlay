@@ -14,7 +14,7 @@ config/name="MCSR Overlay"
 run/main_scene="uid://7aclg7sc4k0w"
 config/features=PackedStringArray("4.8", "Forward Plus")
 boot_splash/show_image=false
-config/icon="uid://bm8en4icxq0bp"
+config/icon="uid://d2pnu04sfmrja"
 
 [autoload]
 

@@ -5,6 +5,9 @@ signal open_log
 var log_path = ""
 var nickname = ""
 
+var language = 0
+var language_text = "has made the advancement"
+
 var config = ConfigFile.new()
 
 func _ready() -> void:
