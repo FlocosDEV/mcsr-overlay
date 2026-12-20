@@ -1,0 +1,195 @@
+[gd_scene format=3 uid="uid://02ca1s4ekts5"]
+
+[ext_resource type="FontFile" uid="uid://hc2xf0iwy57r" path="res://assets/Monocraft.ttf" id="1_x2hje"]
+[ext_resource type="Script" uid="uid://n8aau131xsq" path="res://src/settings/log_files.gd" id="2_nkug2"]
+[ext_resource type="Script" uid="uid://budf716ci5l03" path="res://src/settings/nickname.gd" id="3_3ykye"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kuuv8"]
+bg_color = Color(0.12941177, 0.14509805, 0.16078432, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pi4e7"]
+bg_color = Color(0.11372549, 0.1254902, 0.14117648, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3fl80"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.07282599, 0.08178388, 0.09372752, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x2hje"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.13495836, 0.14636928, 0.1634857, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m4egf"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.102602474, 0.11211573, 0.12638539, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jwo76"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nkug2"]
+content_margin_left = 5.0
+content_margin_right = 5.0
+bg_color = Color(0.07450981, 0.08235294, 0.09411765, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gc0em"]
+content_margin_left = 5.0
+content_margin_top = 4.0
+content_margin_right = 5.0
+content_margin_bottom = 4.0
+bg_color = Color(0.07450981, 0.08235294, 0.09411765, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m4egf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ykye"]
+content_margin_left = 5.0
+content_margin_right = 5.0
+bg_color = Color(0.07450981, 0.08235294, 0.09411765, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pi4e7"]
+
+[node name="Control" type="Control" unique_id=723159647]
+custom_minimum_size = Vector2(768, 340)
+custom_maximum_size = Vector2(768, 340)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TabContainer" type="TabContainer" parent="." unique_id=2640423]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/side_margin = 0
+theme_override_constants/icon_separation = 0
+theme_override_fonts/font = ExtResource("1_x2hje")
+theme_override_styles/panel = SubResource("StyleBoxFlat_kuuv8")
+theme_override_styles/tabbar_background = SubResource("StyleBoxFlat_pi4e7")
+theme_override_styles/tab_unselected = SubResource("StyleBoxFlat_3fl80")
+theme_override_styles/tab_hovered = SubResource("StyleBoxFlat_x2hje")
+theme_override_styles/tab_selected = SubResource("StyleBoxFlat_m4egf")
+theme_override_styles/tab_focus = SubResource("StyleBoxEmpty_jwo76")
+current_tab = 0
+
+[node name="Básico" type="TabBar" parent="TabContainer" unique_id=2002417785]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Básico" unique_id=1843370495]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 6.0
+offset_right = -12.0
+offset_bottom = 54.0
+grow_horizontal = 2
+theme_override_constants/separation = 10
+
+[node name="Label2" type="Label" parent="TabContainer/Básico/VBoxContainer" unique_id=1070110555]
+custom_minimum_size = Vector2(744, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_x2hje")
+theme_override_font_sizes/font_size = 14
+text = "Para descobrir o nickname do oponente, é preciso acessar os logs do Minecraft que você está jogando. O overlay identifica o jogador quando ele consegue alguma conquista."
+autowrap_mode = 2
+
+[node name="LogFiles" type="HBoxContainer" parent="TabContainer/Básico/VBoxContainer" unique_id=1718932500 node_paths=PackedStringArray("button", "file_dialog", "line_edit")]
+layout_mode = 2
+script = ExtResource("2_nkug2")
+button = NodePath("Button")
+file_dialog = NodePath("FileDialog")
+line_edit = NodePath("LineEdit")
+
+[node name="Button" type="Button" parent="TabContainer/Básico/VBoxContainer/LogFiles" unique_id=92453320]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_x2hje")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_nkug2")
+text = "Abrir"
+
+[node name="LineEdit" type="LineEdit" parent="TabContainer/Básico/VBoxContainer/LogFiles" unique_id=610437070]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_x2hje")
+theme_override_styles/normal = SubResource("StyleBoxFlat_gc0em")
+theme_override_styles/read_only = SubResource("StyleBoxFlat_gc0em")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_m4egf")
+placeholder_text = "D:/MinecraftSpeedrun/PrismLauncher/instances/Speedrun Ranked/minecraft/logs/latest.log"
+editable = false
+
+[node name="FileDialog" type="FileDialog" parent="TabContainer/Básico/VBoxContainer/LogFiles" unique_id=1035318367]
+oversampling_override = 1.0
+file_mode = 2
+access = 2
+use_native_dialog = true
+
+[node name="Label3" type="Label" parent="TabContainer/Básico/VBoxContainer" unique_id=1236375166]
+custom_minimum_size = Vector2(744, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_x2hje")
+theme_override_font_sizes/font_size = 14
+text = "Para não confundir o nickname do oponente com o seu, também é necessário informar seu próprio nickname."
+autowrap_mode = 2
+
+[node name="Nickname" type="LineEdit" parent="TabContainer/Básico/VBoxContainer" unique_id=1767699273]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_x2hje")
+theme_override_styles/normal = SubResource("StyleBoxFlat_3ykye")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_pi4e7")
+placeholder_text = "oFlocos"
+script = ExtResource("3_3ykye")
+
+[node name="Labels" type="TabBar" parent="TabContainer" unique_id=421405736]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Labels" unique_id=2012551736]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 6.0
+offset_right = -12.0
+offset_bottom = 54.0
+grow_horizontal = 2
+theme_override_constants/separation = 10
+
+[node name="Label2" type="Label" parent="TabContainer/Labels/VBoxContainer" unique_id=1757661012]
+custom_minimum_size = Vector2(744, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_x2hje")
+theme_override_font_sizes/font_size = 14
+text = "Isso é uma build teste, logo isso aqui ainda não ta pronto."
+autowrap_mode = 2
+
+[node name="Linguagem" type="TabBar" parent="TabContainer" unique_id=671218509]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Linguagem" unique_id=347505467]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 6.0
+offset_right = -12.0
+offset_bottom = 54.0
+grow_horizontal = 2
+theme_override_constants/separation = 10
+
+[node name="Label2" type="Label" parent="TabContainer/Linguagem/VBoxContainer" unique_id=1110239287]
+custom_minimum_size = Vector2(744, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_x2hje")
+theme_override_font_sizes/font_size = 14
+text = "Isso é uma build teste, logo isso aqui ainda não ta pronto."
+autowrap_mode = 2

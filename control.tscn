@@ -1,0 +1,689 @@
+[gd_scene format=3 uid="uid://7aclg7sc4k0w"]
+
+[ext_resource type="Script" uid="uid://bh64olwceib7v" path="res://src/log.gd" id="1_knq72"]
+[ext_resource type="Script" uid="uid://d1g2e8qlmx3h" path="res://src/main.gd" id="1_oq4si"]
+[ext_resource type="Script" uid="uid://cib56ebgjxe2q" path="res://src/player.gd" id="2_ee4bf"]
+[ext_resource type="Script" uid="uid://dclb3q2jpb1wx" path="res://src/ranked.gd" id="2_fj5cn"]
+[ext_resource type="Shader" uid="uid://cdv180wugfab3" path="res://assets/grid.gdshader" id="2_m4egf"]
+[ext_resource type="FontFile" uid="uid://hc2xf0iwy57r" path="res://assets/Monocraft.ttf" id="2_qtu10"]
+[ext_resource type="Script" uid="uid://c3coo6kwsoqf6" path="res://src/labels/player_head.gd" id="3_ee4bf"]
+[ext_resource type="Script" uid="uid://ep8n4bs4c0n5" path="res://src/settings/buttons.gd" id="3_kuuv8"]
+[ext_resource type="Script" uid="uid://btjlsmjvskmm3" path="res://src/labels/player_label.gd" id="5_kbped"]
+[ext_resource type="Script" uid="uid://bc8l55iiuwy42" path="res://src/labels/leaderboard.gd" id="6_fj5cn"]
+[ext_resource type="Script" uid="uid://sk2f2pw8cmc7" path="res://src/labels/elo.gd" id="7_iy58a"]
+[ext_resource type="Script" uid="uid://cuhv536q8m15a" path="res://src/labels/peak_elo.gd" id="8_6a6wx"]
+[ext_resource type="Script" uid="uid://cdyr42nt5u14o" path="res://src/labels/winrate.gd" id="9_sky72"]
+[ext_resource type="Script" uid="uid://e6te0xdop3op" path="res://src/labels/average.gd" id="10_0ytqx"]
+[ext_resource type="Script" uid="uid://mxutgexnl41i" path="res://src/labels/win_lose.gd" id="11_pxugv"]
+[ext_resource type="Script" uid="uid://gxpawkq68q5k" path="res://src/labels/pb.gd" id="12_eh0v1"]
+[ext_resource type="Script" uid="uid://cqtx8qtv0gkya" path="res://src/labels/forfeitrate.gd" id="13_am1vj"]
+[ext_resource type="Script" uid="uid://qsh0anhn7gre" path="res://src/animation.gd" id="14_g31lc"]
+[ext_resource type="PackedScene" uid="uid://02ca1s4ekts5" path="res://settings.tscn" id="18_m4egf"]
+[ext_resource type="Script" uid="uid://e0wks84ch62e" path="res://src/settings/window.gd" id="18_pi4e7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_knq72"]
+shader = ExtResource("2_m4egf")
+shader_parameter/size = 50.0000023275
+shader_parameter/scroll_speed = Vector2(10, 10)
+shader_parameter/color1 = Color(0.11372549, 0.1254902, 0.14117648, 1)
+shader_parameter/color2 = Color(0.12941177, 0.14509805, 0.16078432, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oq4si"]
+bg_color = Color(0.11372549, 0.1254902, 0.14117648, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fj5cn"]
+bg_color = Color(0, 0, 0, 0.3764706)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_iy58a"]
+load_path = "res://.godot/imported/head.png-9b3d0c39be9ea6aceb444f1daef77f41.ctex"
+
+[sub_resource type="Animation" id="Animation_g31lc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/Player:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -25)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VBoxContainer/Player:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VBoxContainer/Stats:offset_transform_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 25)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VBoxContainer/Stats:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_knq72"]
+resource_name = "in"
+length = 6.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/Player:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0, -25), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VBoxContainer/Player:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VBoxContainer/Stats:offset_transform_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.75),
+"transitions": PackedFloat32Array(0, 0.5, 1),
+"update": 0,
+"values": [Vector2(0, 25), Vector2(0, 25), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VBoxContainer/Stats:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_xvdhi"]
+resource_name = "out"
+length = 6.0
+step = 0.025
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/Player:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -25)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VBoxContainer/Player:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VBoxContainer/Stats:offset_transform_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.75),
+"transitions": PackedFloat32Array(1, 0.5, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 25)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VBoxContainer/Stats:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xvdhi"]
+_data = {
+&"RESET": SubResource("Animation_g31lc"),
+&"in": SubResource("Animation_knq72"),
+&"out": SubResource("Animation_xvdhi")
+}
+
+[node name="Main" type="Control" unique_id=1689952745 node_paths=PackedStringArray("color_rect", "topbar")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oq4si")
+color_rect = NodePath("ColorRect")
+topbar = NodePath("Topbar")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=602972573]
+material = SubResource("ShaderMaterial_knq72")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.096204735, 0.09620475, 0.096204735, 1)
+
+[node name="Topbar" type="Panel" parent="." unique_id=290073675]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 24.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_oq4si")
+
+[node name="Buttons" type="HBoxContainer" parent="Topbar" unique_id=220210959 node_paths=PackedStringArray("settings", "settings_window")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_kuuv8")
+settings = NodePath("Settings")
+settings_window = NodePath("../../SettingsWindow")
+
+[node name="Settings" type="Button" parent="Topbar/Buttons" unique_id=1593564820]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 14
+text = "Configurações"
+flat = true
+
+[node name="Button2" type="Button" parent="Topbar/Buttons" unique_id=2117917057]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 14
+text = "Sobre"
+flat = true
+
+[node name="Label2" type="Label" parent="Topbar" unique_id=924231264]
+modulate = Color(1, 1, 1, 0.21960784)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -153.5
+offset_top = 465.0
+offset_right = 153.5
+offset_bottom = 498.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 14
+text = "A janela fica transparente quando
+está em segundo plano."
+horizontal_alignment = 1
+
+[node name="Log" type="Node" parent="." unique_id=1738960545]
+script = ExtResource("1_knq72")
+
+[node name="Player" type="Node" parent="." unique_id=5668207 node_paths=PackedStringArray("player_log")]
+script = ExtResource("2_ee4bf")
+player_log = NodePath("../Log")
+
+[node name="Ranked" type="Node" parent="." unique_id=968084905 node_paths=PackedStringArray("player", "player_log")]
+script = ExtResource("2_fj5cn")
+player = NodePath("../Player")
+player_log = NodePath("../Log")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1201600708]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 31.0
+offset_top = 31.0
+offset_right = -31.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Player" type="Panel" parent="VBoxContainer" unique_id=345104530]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(0, 125)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -25)
+theme_override_styles/panel = SubResource("StyleBoxFlat_fj5cn")
+
+[node name="Players" type="HBoxContainer" parent="VBoxContainer/Player" unique_id=548988325]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_top = -44.5
+offset_right = 225.0
+offset_bottom = 44.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Player" type="VBoxContainer" parent="VBoxContainer/Player/Players" unique_id=1305383966]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayerHead" type="TextureRect" parent="VBoxContainer/Player/Players/Player" unique_id=953910314 node_paths=PackedStringArray("player")]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_iy58a")
+expand_mode = 2
+stretch_mode = 5
+script = ExtResource("3_ee4bf")
+player = NodePath("../../../../../Player")
+is_player1 = true
+
+[node name="PlayerLabel" type="Label" parent="VBoxContainer/Player/Players/Player" unique_id=1834707379 node_paths=PackedStringArray("player")]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 20
+text = "player_name"
+horizontal_alignment = 1
+script = ExtResource("5_kbped")
+player = NodePath("../../../../../Player")
+is_player1 = true
+
+[node name="Player2" type="VBoxContainer" parent="VBoxContainer/Player/Players" unique_id=763368370]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayerHead" type="TextureRect" parent="VBoxContainer/Player/Players/Player2" unique_id=918627670 node_paths=PackedStringArray("player")]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_iy58a")
+expand_mode = 2
+stretch_mode = 5
+script = ExtResource("3_ee4bf")
+player = NodePath("../../../../../Player")
+
+[node name="PlayerLabel" type="Label" parent="VBoxContainer/Player/Players/Player2" unique_id=866316212 node_paths=PackedStringArray("player")]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 20
+text = "player_name"
+horizontal_alignment = 1
+script = ExtResource("5_kbped")
+player = NodePath("../../../../../Player")
+
+[node name="Stats" type="Panel" parent="VBoxContainer" unique_id=1184235957]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 25)
+theme_override_styles/panel = SubResource("StyleBoxFlat_fj5cn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Stats" unique_id=1143168813]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="HBoxContainer8" type="HBoxContainer" parent="VBoxContainer/Stats/VBoxContainer" unique_id=873668436]
+layout_mode = 2
+theme_override_constants/separation = 35
+
+[node name="Label" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer8" unique_id=247052591 node_paths=PackedStringArray("ranked", "player_log")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6693154, 0.6693154, 0.6693154, 1)
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 18
+text = "0"
+horizontal_alignment = 2
+script = ExtResource("6_fj5cn")
+ranked = NodePath("../../../../../Ranked")
+is_player1 = true
+player_log = NodePath("../../../../../Log")
+
+[node name="Label2" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer8" unique_id=1438746507]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 20
+text = "Leaderboard"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer8" unique_id=277066144 node_paths=PackedStringArray("ranked", "player_log")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6693154, 0.6693154, 0.6693154, 1)
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 18
+text = "0"
+script = ExtResource("6_fj5cn")
+ranked = NodePath("../../../../../Ranked")
+player_log = NodePath("../../../../../Log")
+
+[node name="HBoxContainer7" type="HBoxContainer" parent="VBoxContainer/Stats/VBoxContainer" unique_id=625363252]
+layout_mode = 2
+theme_override_constants/separation = 35
+
+[node name="Label" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer7" unique_id=630013246 node_paths=PackedStringArray("ranked", "player_log")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6693154, 0.6693154, 0.6693154, 1)
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 18
+text = "0"
+horizontal_alignment = 2
+script = ExtResource("7_iy58a")
+ranked = NodePath("../../../../../Ranked")
+is_player1 = true
+player_log = NodePath("../../../../../Log")
+
+[node name="Label2" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer7" unique_id=1802541077]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 20
+text = "Current Elo"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer7" unique_id=47208283 node_paths=PackedStringArray("ranked", "player_log")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6693154, 0.6693154, 0.6693154, 1)
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 18
+text = "0"
+script = ExtResource("7_iy58a")
+ranked = NodePath("../../../../../Ranked")
+player_log = NodePath("../../../../../Log")
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="VBoxContainer/Stats/VBoxContainer" unique_id=124928360]
+layout_mode = 2
+theme_override_constants/separation = 35
+
+[node name="Label" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer6" unique_id=1316676061 node_paths=PackedStringArray("ranked", "player_log")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6693154, 0.6693154, 0.6693154, 1)
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 18
+text = "0"
+horizontal_alignment = 2
+script = ExtResource("8_6a6wx")
+ranked = NodePath("../../../../../Ranked")
+is_player1 = true
+player_log = NodePath("../../../../../Log")
+
+[node name="Label2" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer6" unique_id=766857364]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 20
+text = "Peak Elo"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer6" unique_id=772328976 node_paths=PackedStringArray("ranked", "player_log")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6693154, 0.6693154, 0.6693154, 1)
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 18
+text = "0"
+script = ExtResource("8_6a6wx")
+ranked = NodePath("../../../../../Ranked")
+player_log = NodePath("../../../../../Log")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Stats/VBoxContainer" unique_id=1910111366]
+layout_mode = 2
+theme_override_constants/separation = 35
+
+[node name="Label" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer" unique_id=1251916571 node_paths=PackedStringArray("ranked", "player_log")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6693154, 0.6693154, 0.6693154, 1)
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 18
+text = "0%"
+horizontal_alignment = 2
+script = ExtResource("9_sky72")
+ranked = NodePath("../../../../../Ranked")
+is_player1 = true
+player_log = NodePath("../../../../../Log")
+
+[node name="Label2" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer" unique_id=1087491516]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 20
+text = "Win Rate"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer" unique_id=465384037 node_paths=PackedStringArray("ranked", "player_log")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6693154, 0.6693154, 0.6693154, 1)
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 18
+text = "0%"
+script = ExtResource("9_sky72")
+ranked = NodePath("../../../../../Ranked")
+player_log = NodePath("../../../../../Log")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/Stats/VBoxContainer" unique_id=1023275942]
+layout_mode = 2
+theme_override_constants/separation = 35
+
+[node name="Label" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer3" unique_id=165742613 node_paths=PackedStringArray("player", "ranked", "player_log")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6693154, 0.6693154, 0.6693154, 1)
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 18
+text = "0:00"
+horizontal_alignment = 2
+script = ExtResource("10_0ytqx")
+player = NodePath("../../../../../Player")
+ranked = NodePath("../../../../../Ranked")
+is_player1 = true
+player_log = NodePath("../../../../../Log")
+
+[node name="Label2" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer3" unique_id=1481432257]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 20
+text = "Avg"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer3" unique_id=1389775369 node_paths=PackedStringArray("player", "ranked", "player_log")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6693154, 0.6693154, 0.6693154, 1)
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 18
+text = "0:00"
+script = ExtResource("10_0ytqx")
+player = NodePath("../../../../../Player")
+ranked = NodePath("../../../../../Ranked")
+player_log = NodePath("../../../../../Log")
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="VBoxContainer/Stats/VBoxContainer" unique_id=781407971]
+layout_mode = 2
+theme_override_constants/separation = 35
+
+[node name="Label" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer5" unique_id=1218398156 node_paths=PackedStringArray("player", "ranked", "player_log")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6693154, 0.6693154, 0.6693154, 1)
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 18
+text = "0/0"
+horizontal_alignment = 2
+script = ExtResource("11_pxugv")
+player = NodePath("../../../../../Player")
+ranked = NodePath("../../../../../Ranked")
+is_player1 = true
+player_log = NodePath("../../../../../Log")
+
+[node name="Label2" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer5" unique_id=359613278]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 20
+text = "W/L"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer5" unique_id=865328108 node_paths=PackedStringArray("player", "ranked", "player_log")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6693154, 0.6693154, 0.6693154, 1)
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 18
+text = "0/0"
+script = ExtResource("11_pxugv")
+player = NodePath("../../../../../Player")
+ranked = NodePath("../../../../../Ranked")
+player_log = NodePath("../../../../../Log")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/Stats/VBoxContainer" unique_id=649524609]
+layout_mode = 2
+theme_override_constants/separation = 35
+
+[node name="Label" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer2" unique_id=918793155 node_paths=PackedStringArray("ranked", "player_log")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6693154, 0.6693154, 0.6693154, 1)
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 18
+text = "0:00"
+horizontal_alignment = 2
+script = ExtResource("12_eh0v1")
+ranked = NodePath("../../../../../Ranked")
+is_player1 = true
+player_log = NodePath("../../../../../Log")
+
+[node name="Label2" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer2" unique_id=1323108326]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 20
+text = "PB"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer2" unique_id=692722093 node_paths=PackedStringArray("ranked", "player_log")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6693154, 0.6693154, 0.6693154, 1)
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 18
+text = "0:00"
+script = ExtResource("12_eh0v1")
+ranked = NodePath("../../../../../Ranked")
+player_log = NodePath("../../../../../Log")
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer/Stats/VBoxContainer" unique_id=295015504]
+layout_mode = 2
+theme_override_constants/separation = 35
+
+[node name="Label" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer4" unique_id=1871382664 node_paths=PackedStringArray("ranked", "player_log")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6693154, 0.6693154, 0.6693154, 1)
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 18
+text = "0%"
+horizontal_alignment = 2
+script = ExtResource("13_am1vj")
+ranked = NodePath("../../../../../Ranked")
+is_player1 = true
+player_log = NodePath("../../../../../Log")
+
+[node name="Label2" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer4" unique_id=23990052]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 20
+text = "FR"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="VBoxContainer/Stats/VBoxContainer/HBoxContainer4" unique_id=1304488646 node_paths=PackedStringArray("ranked", "player_log")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6693154, 0.6693154, 0.6693154, 1)
+theme_override_fonts/font = ExtResource("2_qtu10")
+theme_override_font_sizes/font_size = 18
+text = "0%"
+script = ExtResource("13_am1vj")
+ranked = NodePath("../../../../../Ranked")
+player_log = NodePath("../../../../../Log")
+
+[node name="Animation" type="AnimationPlayer" parent="." unique_id=1331247867 node_paths=PackedStringArray("ranked")]
+libraries/ = SubResource("AnimationLibrary_xvdhi")
+script = ExtResource("14_g31lc")
+ranked = NodePath("../Ranked")
+
+[node name="SettingsWindow" type="Window" parent="." unique_id=1358866871]
+oversampling_override = 1.0
+title = "Settings"
+initial_position = 1
+size = Vector2i(768, 340)
+visible = false
+transient = true
+unresizable = true
+sharp_corners = true
+maximize_disabled = true
+script = ExtResource("18_pi4e7")
+
+[node name="Control" parent="SettingsWindow" unique_id=723159647 instance=ExtResource("18_m4egf")]
+
+[connection signal="animation_finished" from="Animation" to="Animation" method="_on_animation_finished"]
+[connection signal="close_requested" from="SettingsWindow" to="SettingsWindow" method="_on_close_requested"]
