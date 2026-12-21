@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://hc2xf0iwy57r" path="res://assets/Monocraft.ttf" id="1_x2hje"]
 [ext_resource type="Script" uid="uid://n8aau131xsq" path="res://src/settings/log_files.gd" id="2_nkug2"]
 [ext_resource type="Script" uid="uid://budf716ci5l03" path="res://src/settings/nickname.gd" id="3_3ykye"]
+[ext_resource type="Script" uid="uid://d1rmshygtwhy0" path="res://src/settings/app_language.gd" id="4_71mqq"]
 [ext_resource type="Script" uid="uid://cjjxrncnhfuwq" path="res://src/settings/game_language.gd" id="4_cj1lu"]
 [ext_resource type="Texture2D" uid="uid://dtsc48l3hqoug" path="res://assets/Screenshot_1.png" id="4_gc0em"]
 
@@ -107,14 +108,13 @@ theme_override_styles/tab_unselected = SubResource("StyleBoxFlat_3fl80")
 theme_override_styles/tab_hovered = SubResource("StyleBoxFlat_x2hje")
 theme_override_styles/tab_selected = SubResource("StyleBoxFlat_m4egf")
 theme_override_styles/tab_focus = SubResource("StyleBoxEmpty_jwo76")
-current_tab = 2
+current_tab = 0
 
-[node name="Básico" type="TabBar" parent="TabContainer" unique_id=2002417785]
-visible = false
+[node name="TAB_BASIC" type="TabBar" parent="TabContainer" unique_id=2002417785]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Básico" unique_id=1843370495]
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/TAB_BASIC" unique_id=1843370495]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -125,29 +125,29 @@ offset_bottom = 54.0
 grow_horizontal = 2
 theme_override_constants/separation = 10
 
-[node name="Label2" type="Label" parent="TabContainer/Básico/VBoxContainer" unique_id=1070110555]
+[node name="Label2" type="Label" parent="TabContainer/TAB_BASIC/VBoxContainer" unique_id=1070110555]
 custom_minimum_size = Vector2(744, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_x2hje")
 theme_override_font_sizes/font_size = 14
-text = "Para descobrir o nickname do oponente, é preciso acessar os logs do Minecraft que você está jogando. O overlay identifica o jogador quando ele consegue alguma conquista."
+text = "BASICWARNING.1"
 autowrap_mode = 2
 
-[node name="LogFiles" type="HBoxContainer" parent="TabContainer/Básico/VBoxContainer" unique_id=1718932500 node_paths=PackedStringArray("button", "file_dialog", "line_edit")]
+[node name="LogFiles" type="HBoxContainer" parent="TabContainer/TAB_BASIC/VBoxContainer" unique_id=1718932500 node_paths=PackedStringArray("button", "file_dialog", "line_edit")]
 layout_mode = 2
 script = ExtResource("2_nkug2")
 button = NodePath("Button")
 file_dialog = NodePath("FileDialog")
 line_edit = NodePath("LineEdit")
 
-[node name="Button" type="Button" parent="TabContainer/Básico/VBoxContainer/LogFiles" unique_id=92453320]
+[node name="Button" type="Button" parent="TabContainer/TAB_BASIC/VBoxContainer/LogFiles" unique_id=92453320]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_x2hje")
 theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("StyleBoxFlat_nkug2")
 text = "Abrir"
 
-[node name="LineEdit" type="LineEdit" parent="TabContainer/Básico/VBoxContainer/LogFiles" unique_id=610437070]
+[node name="LineEdit" type="LineEdit" parent="TabContainer/TAB_BASIC/VBoxContainer/LogFiles" unique_id=610437070]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("1_x2hje")
@@ -157,21 +157,21 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_m4egf")
 placeholder_text = "D:/MinecraftSpeedrun/PrismLauncher/instances/Speedrun Ranked/minecraft/logs/latest.log"
 editable = false
 
-[node name="FileDialog" type="FileDialog" parent="TabContainer/Básico/VBoxContainer/LogFiles" unique_id=1035318367]
+[node name="FileDialog" type="FileDialog" parent="TabContainer/TAB_BASIC/VBoxContainer/LogFiles" unique_id=1035318367]
 oversampling_override = 1.0
 file_mode = 2
 access = 2
 use_native_dialog = true
 
-[node name="Label3" type="Label" parent="TabContainer/Básico/VBoxContainer" unique_id=1236375166]
+[node name="Label3" type="Label" parent="TabContainer/TAB_BASIC/VBoxContainer" unique_id=1236375166]
 custom_minimum_size = Vector2(744, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_x2hje")
 theme_override_font_sizes/font_size = 14
-text = "Para não confundir o nickname do oponente com o seu, também é necessário informar seu próprio nickname."
+text = "BASICWARNING.2"
 autowrap_mode = 2
 
-[node name="Nickname" type="LineEdit" parent="TabContainer/Básico/VBoxContainer" unique_id=1767699273]
+[node name="Nickname" type="LineEdit" parent="TabContainer/TAB_BASIC/VBoxContainer" unique_id=1767699273]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("1_x2hje")
@@ -180,29 +180,29 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_pi4e7")
 placeholder_text = "oFlocos"
 script = ExtResource("3_3ykye")
 
-[node name="Label4" type="Label" parent="TabContainer/Básico/VBoxContainer" unique_id=450670548]
+[node name="Label4" type="Label" parent="TabContainer/TAB_BASIC/VBoxContainer" unique_id=450670548]
 custom_minimum_size = Vector2(744, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_x2hje")
 theme_override_font_sizes/font_size = 14
-text = "Também é importar configurar a linguagem do jogo no aplicativo, caso contrário, o aplicativo não irá identificar o nickname do oponente."
+text = "BASICWARNING.3"
 autowrap_mode = 2
 
-[node name="Label5" type="Label" parent="TabContainer/Básico/VBoxContainer" unique_id=476917311]
+[node name="Label5" type="Label" parent="TabContainer/TAB_BASIC/VBoxContainer" unique_id=476917311]
 custom_minimum_size = Vector2(744, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5079715, 0.5079715, 0.5079715, 1)
 theme_override_fonts/font = ExtResource("1_x2hje")
 theme_override_font_sizes/font_size = 14
-text = "OBS: O overlay não irá funcionar caso o nickname do oponente esteja oculto."
+text = "BASICWARNING.4"
 autowrap_mode = 2
 
-[node name="Labels" type="TabBar" parent="TabContainer" unique_id=421405736]
+[node name="TAB_LANG" type="TabBar" parent="TabContainer" unique_id=671218509]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Labels" unique_id=2012551736]
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/TAB_LANG" unique_id=347505467]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -213,40 +213,17 @@ offset_bottom = 54.0
 grow_horizontal = 2
 theme_override_constants/separation = 10
 
-[node name="Label2" type="Label" parent="TabContainer/Labels/VBoxContainer" unique_id=1757661012]
-custom_minimum_size = Vector2(744, 0)
-layout_mode = 2
-theme_override_fonts/font = ExtResource("1_x2hje")
-theme_override_font_sizes/font_size = 14
-text = "Isso é uma build teste, logo isso aqui ainda não ta pronto."
-autowrap_mode = 2
-
-[node name="Linguagem" type="TabBar" parent="TabContainer" unique_id=671218509]
-layout_mode = 2
-metadata/_tab_index = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Linguagem" unique_id=347505467]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = 12.0
-offset_top = 6.0
-offset_right = -12.0
-offset_bottom = 54.0
-grow_horizontal = 2
-theme_override_constants/separation = 10
-
-[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Linguagem/VBoxContainer" unique_id=410276522]
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/TAB_LANG/VBoxContainer" unique_id=410276522]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="TabContainer/Linguagem/VBoxContainer/HBoxContainer" unique_id=1110239287]
+[node name="Label" type="Label" parent="TabContainer/TAB_LANG/VBoxContainer/HBoxContainer" unique_id=1110239287]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("1_x2hje")
 theme_override_font_sizes/font_size = 14
-text = "Linguagem do Aplicativo"
+text = "LANGUAGE.APPLANGUAGE"
 
-[node name="OptionButton" type="OptionButton" parent="TabContainer/Linguagem/VBoxContainer/HBoxContainer" unique_id=1867031270]
+[node name="OptionButton" type="OptionButton" parent="TabContainer/TAB_LANG/VBoxContainer/HBoxContainer" unique_id=1867031270]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = SubResource("Theme_gc0em")
@@ -256,28 +233,28 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_cj1lu")
 theme_override_styles/hover = SubResource("StyleBoxFlat_3lj6o")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_cj1lu")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_gc0em")
-disabled = true
 selected = 0
 item_count = 2
-popup/item_0/text = "Português"
-popup/item_0/id = 1
-popup/item_1/text = "English"
-popup/item_1/id = 0
+popup/item_0/text = "English"
+popup/item_0/id = 0
+popup/item_1/text = "Português"
+popup/item_1/id = 1
+script = ExtResource("4_71mqq")
 
-[node name="GameLanguage" type="HBoxContainer" parent="TabContainer/Linguagem/VBoxContainer" unique_id=542702122 node_paths=PackedStringArray("option_button", "line_edit")]
+[node name="GameLanguage" type="HBoxContainer" parent="TabContainer/TAB_LANG/VBoxContainer" unique_id=542702122 node_paths=PackedStringArray("option_button", "line_edit")]
 layout_mode = 2
 script = ExtResource("4_cj1lu")
 option_button = NodePath("OptionButton")
 line_edit = NodePath("../LineEdit")
 
-[node name="Label" type="Label" parent="TabContainer/Linguagem/VBoxContainer/GameLanguage" unique_id=36608231]
+[node name="Label" type="Label" parent="TabContainer/TAB_LANG/VBoxContainer/GameLanguage" unique_id=36608231]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("1_x2hje")
 theme_override_font_sizes/font_size = 14
-text = "Linguagem do Jogo*"
+text = "LANGUAGE.GAMELANGUAGE"
 
-[node name="OptionButton" type="OptionButton" parent="TabContainer/Linguagem/VBoxContainer/GameLanguage" unique_id=1313411510]
+[node name="OptionButton" type="OptionButton" parent="TabContainer/TAB_LANG/VBoxContainer/GameLanguage" unique_id=1313411510]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = SubResource("Theme_gc0em")
@@ -302,7 +279,7 @@ popup/item_4/id = 4
 popup/item_5/text = "Custom"
 popup/item_5/id = 5
 
-[node name="LineEdit" type="LineEdit" parent="TabContainer/Linguagem/VBoxContainer" unique_id=836835236]
+[node name="LineEdit" type="LineEdit" parent="TabContainer/TAB_LANG/VBoxContainer" unique_id=836835236]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("1_x2hje")
@@ -312,15 +289,39 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_m4egf")
 text = "has made the advancement"
 editable = false
 
-[node name="Label2" type="Label" parent="TabContainer/Linguagem/VBoxContainer" unique_id=405169566]
+[node name="Label2" type="Label" parent="TabContainer/TAB_LANG/VBoxContainer" unique_id=405169566]
 custom_minimum_size = Vector2(744, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_x2hje")
 theme_override_font_sizes/font_size = 14
-text = "É necessário informar o idioma do jogo, pois as mensagens dos logs mudam dependendo da linguagem do jogo. Isso permite que o overlay encontre a mensagem certa quando o oponente consegue uma conquista e identifique seu nickname."
+text = "LANGUAGE.WARNING"
 autowrap_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="TabContainer/Linguagem/VBoxContainer" unique_id=1937360014]
+[node name="TextureRect" type="TextureRect" parent="TabContainer/TAB_LANG/VBoxContainer" unique_id=1937360014]
 layout_mode = 2
 texture = ExtResource("4_gc0em")
 expand_mode = 5
+
+[node name="Labels" type="TabBar" parent="TabContainer" unique_id=421405736]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Labels" unique_id=2012551736]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 6.0
+offset_right = -12.0
+offset_bottom = 54.0
+grow_horizontal = 2
+theme_override_constants/separation = 10
+
+[node name="Label2" type="Label" parent="TabContainer/Labels/VBoxContainer" unique_id=1757661012]
+custom_minimum_size = Vector2(744, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_x2hje")
+theme_override_font_sizes/font_size = 14
+text = "DEBUG.WARNING"
+autowrap_mode = 2

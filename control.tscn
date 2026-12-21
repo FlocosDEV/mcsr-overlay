@@ -245,14 +245,14 @@ settings_window = NodePath("../../SettingsWindow")
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_qtu10")
 theme_override_font_sizes/font_size = 14
-text = "Configurações"
+text = "BUTTON.SETTINGS"
 flat = true
 
 [node name="Button2" type="Button" parent="Topbar/Buttons" unique_id=2117917057]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_qtu10")
 theme_override_font_sizes/font_size = 14
-text = "Sobre"
+text = "BUTTON.ABOUT"
 flat = true
 
 [node name="Label2" type="Label" parent="Topbar" unique_id=924231264]
@@ -268,8 +268,7 @@ offset_bottom = 498.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("2_qtu10")
 theme_override_font_sizes/font_size = 14
-text = "A janela fica transparente quando
-está em segundo plano."
+text = "WARNING.TRANSPARENT"
 horizontal_alignment = 1
 
 [node name="Log" type="Node" parent="." unique_id=1738960545]

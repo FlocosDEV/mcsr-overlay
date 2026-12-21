@@ -54,9 +54,7 @@ func _process(_delta):
 
 				if index > 0:
 					var player_name = words[index - 1]
-					print(player_name)
-					print((not (player_name == Global.nickname)), (not (last_player == player_name)))
-					if (not (player_name == Global.nickname)) and (not (last_player == player_name)):
+					if (not (player_name.to_lower() == Global.nickname.to_lower())) and (not (last_player == player_name)):
 						start_info.emit(player_name)
 						last_player = player_name
 

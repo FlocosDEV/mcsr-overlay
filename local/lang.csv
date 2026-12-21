@@ -1,0 +1,16 @@
+keys,en,pt
+BUTTON.SETTINGS,Settings,Configurações
+BUTTON.ABOUT,About,Sobre
+WARNING.TRANSPARENT,"The window becomes transparent
+when it's in the background.","A janela fica transparente quando
+está em segundo plano."
+BASICWARNING.1,To detect your opponent's nickname, the overlay needs to access the logs of the Minecraft instance you're playing. It identifies the player when they earn an advancement.,Para descobrir o nickname do oponente, é preciso acessar os logs do Minecraft que você está jogando. O overlay identifica o jogador quando ele consegue alguma conquista.
+BASICWARNING.2,To avoid confusing your opponent's nickname with yours, you also need to provide your own Minecraft nickname.,Para não confundir o nickname do oponente com o seu, também é necessário informar seu próprio nickname.
+BASICWARNING.3,You also need to set the game's language in the app. Otherwise, it won't be able to detect your opponent's nickname.,Também é necessário configurar o idioma do jogo no aplicativo, caso contrário, o aplicativo não irá identificar o nickname do oponente.
+BASICWARNING.4,NOTE: The overlay won't work if your opponent's nickname is hidden.,OBS: O overlay não irá funcionar caso o nickname do oponente esteja oculto.
+LANGUAGE.APPLANGUAGE,Application Language,Linguagem do Aplicativo
+LANGUAGE.GAMELANGUAGE,Game Language*,Linguagem do Jogo*
+LANGUAGE.WARNING,You need to specify the game's language because log messages vary depending on the language selected. This allows the overlay to find the correct message when your opponent earns an advancement and identify their nickname.,É necessário informar o idioma do jogo, pois as mensagens dos logs mudam dependendo da linguagem do jogo. Isso permite que o overlay encontre a mensagem certa quando o oponente consegue uma conquista e identifique seu nickname.
+DEBUG.WARNING,This is a test build, so this isn't ready yet.,Isso é uma build teste, logo isso aqui ainda não ta pronto.
+TAB_BASIC,Basic,Básico
+TAB_LANG,Language,Idioma
